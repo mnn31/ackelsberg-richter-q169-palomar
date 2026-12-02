@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ackelsberg and Richter, Question 16.9: a set of upper density 1 that is not a d-essential component"
+  description: >-
+    Ackelsberg and Richter (arXiv:2604.12864, Question 16.9) ask whether every set B of positive
+    integers with upper density 1 is a d-essential component, meaning that the lower density of
+    A + B exceeds the density of A for every A whose density exists and lies in (0, 1). This
+    formalization shows the answer is no. With P_0 = 1 and P_{s+1} = ((s+1) P_s)^4, the set B,
+    a union of the blocks (P_s, (s+1) P_s], has upper density 1, while A, a union of the blocks
+    [k^2, k^2 + k), has density 1/2 and A + B has lower density at most 1/2.
+  authors:
+    - "Manan Gupta"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Manan Gupta"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B05", "11B13"]
+
+sources:
+  - title: "A negative answer to Question 16.9 of Ackelsberg and Richter"
+    type: original-proof
+    relationship: other
+    note: >-
+      First presented in this formalization and in google-deepmind/formal-conjectures#8236.
+  - title: "An inverse theorem for sumsets of sets of positive density in the integers"
+    authors:
+      - "E. Ackelsberg"
+      - "F. K. Richter"
+    type: preprint
+    id: "arXiv:2604.12864v1"
+    relationship: background
+    note: "Question 16.9, Section 16."
+
+related_formalizations:
+  - id: "https://github.com/mnn31/erdos-lean/blob/997bfac3257131d4d82505b3d5d9b533e23c2d4a/ErdosLean/AcRiQuestion169.lean"
+    relationship: supersedes
+    note: "The same proof on Lean 4.33.1."
+
+status:
+  scope: "Formalized: the negative answer stated in Challenge.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus"]
+      framework: "Claude Code"
+      tool_setup: "Proofs and Lean formalization assisted with Claude (Anthropic): agents found the counterexample and wrote the Lean proof; agent referees checked it."
+      cost:
+        wall_time: "a few hours of agent runs"
+        spend_usd: "subscription-based"
+        hardware: "API-only, plus a local machine for Lean builds"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "Manan Gupta directed the work, checked the build and axioms, and is responsible for this submission."
+
+fidelity:
+  divergences: >-
+    The paper works in N = {1, 2, ...}; here sets of natural numbers avoid 0 and densities count
+    elements below b, which agrees with the paper's densities for sets avoiding 0.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "none"
+  notes: "Three agent referees checked the argument; the formal-conjectures statement was approved by a reviewer on PR #8236."
+
+alignment:
+  namespace: "Arxiv.«2604.12864»"
+  statements:
+    - source: "Ackelsberg and Richter, Question 16.9"
+      lean: "Arxiv.«2604.12864».isDEssentialComponent_of_upperDensity_eq_one"
+      module: "Challenge"
+      status: "proved"
+      note: "Negative answer."
+
+acknowledgements: "Built on Mathlib. The definitions and statement follow the formal-conjectures project."

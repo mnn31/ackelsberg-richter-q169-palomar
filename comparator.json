@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Arxiv.«2604.12864».isDEssentialComponent_of_upperDensity_eq_one"],
+  "definition_names": [
+    "Set.partialDensity", "Set.upperDensity", "Set.lowerDensity", "Set.HasDensity",
+    "Arxiv.«2604.12864».IsDEssentialComponent"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
