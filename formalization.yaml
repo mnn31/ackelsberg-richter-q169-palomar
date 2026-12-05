@@ -25,7 +25,7 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      First presented in this formalization and in google-deepmind/formal-conjectures#8236.
+      First presented in this formalization; the statements are also proposed to formal-conjectures in google-deepmind/formal-conjectures#8236.
   - title: "An inverse theorem for sumsets of sets of positive density in the integers"
     authors:
       - "E. Ackelsberg"
@@ -69,7 +69,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "none"
-  notes: "Three agent referees checked the argument; the formal-conjectures statement was approved by a reviewer on PR #8236."
+  notes: "Separate AI agent referees (logic, sources, novelty) checked the mathematics before formalization. No human has reviewed this package; correctness of the Lean proof rests on the Lean kernel and Comparator."
 
 alignment:
   namespace: "Arxiv.«2604.12864»"
