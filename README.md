@@ -7,8 +7,6 @@ project proves in Lean 4 with Mathlib that the answer is no, with an explicit co
 `Challenge.lean` has the statement, `Solution.lean` the proof. Definitions and statement follow
 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
 
-Proofs and Lean formalization assisted with Claude (Anthropic).
-
 ```bash
 lake exe cache get
 lake build
